@@ -36,9 +36,13 @@ public class KeyboardService extends AccessibilityService
     // Approximate physical keyboard width of the Communicator, estimated from its 78.6 mm body
     static final float KEYBOARD_MM = 72f;
 
-    /** Default visible screen height as a fraction of the display height. */
-    static float autoScreenPct(int w, int h) {
-        return Math.max(0.25f, Math.min(0.75f, (w / SCREEN_ASPECT) / h));
+    // Keyboard drawing units (see KeyboardView): 945 wide, 75 top gap + 535 keys + 25 bottom margin
+    static final float KB_UNITS_W = 945f, KB_UNITS_H = 635f;
+
+    /** Default visible screen height: everything above the keyboard. */
+    static float autoScreenPct(int w, int h, int navBottom, float kbSize) {
+        float panel = KB_UNITS_H * (w * kbSize / KB_UNITS_W);
+        return Math.max(0.25f, Math.min(0.85f, (h - navBottom - panel) / h));
     }
 
     /** Default keyboard width as a fraction of the display width (real size where it fits). */
@@ -117,7 +121,11 @@ public class KeyboardService extends AccessibilityService
         view.setVisibility(View.VISIBLE);
 
         float pct = prefs.getFloat("screen_pct", -1f);
-        if (pct < 0) pct = autoScreenPct(b.width(), b.height());
+        if (pct < 0) {
+            float kbSize = prefs.getFloat("kb_size", -1f);
+            if (kbSize < 0) kbSize = autoKbSize(b.width(), getResources().getDisplayMetrics().xdpi);
+            pct = autoScreenPct(b.width(), b.height(), navBottom, kbSize);
+        }
         screenWidth = b.width();
         visibleHeight = Math.round(b.height() * pct);
 

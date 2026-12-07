@@ -10,6 +10,8 @@ import android.graphics.Rect;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowMetrics;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -34,15 +36,17 @@ public class SettingsActivity extends Activity {
             "quick_settings", "lock", "screenshot", "assistant" };
 
     private SharedPreferences prefs;
-    private int w, h;
+    private int w, h, navBottom;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         prefs = getSharedPreferences(KeyboardService.PREFS, MODE_PRIVATE);
-        Rect b = getWindowManager().getCurrentWindowMetrics().getBounds();
+        WindowMetrics m = getWindowManager().getCurrentWindowMetrics();
+        Rect b = m.getBounds();
         w = Math.min(b.width(), b.height());
         h = Math.max(b.width(), b.height());
+        navBottom = m.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars()).bottom;
         build();
     }
 
@@ -104,7 +108,10 @@ public class SettingsActivity extends Activity {
         col.addView(real);
 
         float xdpi = getResources().getDisplayMetrics().xdpi;
-        slider(col, "Screen height", "screen_pct", 0.25f, 0.75f, KeyboardService.autoScreenPct(w, h));
+        float kbSize = prefs.getFloat("kb_size", -1f);
+        if (kbSize < 0) kbSize = KeyboardService.autoKbSize(w, xdpi);
+        slider(col, "Screen height", "screen_pct", 0.25f, 0.85f,
+                KeyboardService.autoScreenPct(w, h, navBottom, kbSize));
         slider(col, "Keyboard size", "kb_size", 0.5f, 1f, KeyboardService.autoKbSize(w, xdpi));
         slider(col, "Keyboard position", "kb_pos", 0f, 1f, 1f);
 
