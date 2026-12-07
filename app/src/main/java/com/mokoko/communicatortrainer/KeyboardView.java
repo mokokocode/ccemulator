@@ -30,7 +30,7 @@ public class KeyboardView extends View {
     private static final int DOTS = Color.rgb(160, 160, 160);
 
     // Photo units: keyboard 945 wide; top gap 75 + keys 535 = 610 tall
-    private static final float UNITS_W = 945f, UNITS_H = 610f, GAP = 75f;
+    private static final float UNITS_W = 945f, UNITS_H = 610f, GAP = 75f, BOTTOM = 25f;
 
     static class Key {
         final String code, main, alt;
@@ -98,8 +98,9 @@ public class KeyboardView extends View {
         if (UNITS_H * s > h) s = h / UNITS_H; // shrink to fit a short panel
         float kbW = UNITS_W * s;
         float left = (w - kbW) / 2f;
-        float pos = p.getFloat("kb_pos", 0f);
-        float top = GAP * s + pos * Math.max(0f, h - UNITS_H * s);
+        // 0 = right under the screen, 1 (default) = at the bottom with a small margin
+        float pos = p.getFloat("kb_pos", 1f);
+        float top = GAP * s + pos * Math.max(0f, h - (UNITS_H + BOTTOM) * s);
 
         float kw = 76 * s, kh = 125 * s, pitch = (UNITS_W - 76) / 9f * s, row = 145 * s;
         String[] mains = { "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM." };

@@ -217,13 +217,20 @@ public class KeyboardService extends AccessibilityService
 
     private AccessibilityNodeInfo field() {
         AccessibilityNodeInfo n = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-        return (n != null && n.isEditable()) ? n : null;
+        if (n == null || !n.isEditable()) return null;
+        n.refresh(); // cached text can be stale right after the previous key, which made each key replace the last
+        return n;
     }
 
     private static String textOf(AccessibilityNodeInfo n) {
-        if (n.isShowingHintText()) return "";
         CharSequence t = n.getText();
-        return t == null ? "" : t.toString();
+        if (t == null) return "";
+        if (n.isShowingHintText()) {
+            // Some apps leave this flag on after typing; only treat it as empty if the text really is the hint
+            CharSequence hint = n.getHintText();
+            if (hint == null || hint.toString().contentEquals(t)) return "";
+        }
+        return t.toString();
     }
 
     private static int[] selectionOf(AccessibilityNodeInfo n, int len) {

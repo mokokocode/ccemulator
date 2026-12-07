@@ -58,7 +58,7 @@ public class SettingsActivity extends Activity {
         scroll.addView(col);
 
         TextView title = new TextView(this);
-        title.setText("Communicator Trainer");
+        title.setText("ccemulator");
         title.setTextSize(22);
         col.addView(title);
 
@@ -106,7 +106,7 @@ public class SettingsActivity extends Activity {
         float xdpi = getResources().getDisplayMetrics().xdpi;
         slider(col, "Screen height", "screen_pct", 0.25f, 0.75f, KeyboardService.autoScreenPct(w, h));
         slider(col, "Keyboard size", "kb_size", 0.5f, 1f, KeyboardService.autoKbSize(w, xdpi));
-        slider(col, "Keyboard position", "kb_pos", 0f, 1f, 0f);
+        slider(col, "Keyboard position", "kb_pos", 0f, 1f, 1f);
 
         Button reset = new Button(this);
         reset.setText("Reset layout");
