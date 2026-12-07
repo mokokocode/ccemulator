@@ -7,7 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o communicator-trainer.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,8 +15,7 @@ jobs:
         with:
           gradle-version: "8.9"
       - run: gradle assembleDebug
-        working-directory: communicator-trainer
       - uses: actions/upload-artifact@v4
         with:
-          name: communicator-trainer-apk
-          path: communicator-trainer/app/build/outputs/apk/debug/*.apk
+          name: ccemulator-apk
+          path: app/build/outputs/apk/debug/*.apk
