@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_desc">Shows a Clicks Communicator style keyboard on the bottom of the screen and limits the visible area to the Communicator screen size. Types into the selected text field.</string>
+</resources>
