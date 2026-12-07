@@ -76,4 +76,4 @@ If Shizuku isn't running, the keyboard falls back to normal typing.
 
 ## Build it yourself
 
-Fork this repo. GitHub Actions builds the APK on every push using `.github/workflows/build.yml`, which unzips `communicator-trainer.zip` and runs Gradle. To change the code, edit the files inside the zip and upload it again.
+Fork this repo. GitHub Actions builds the APK on every push using `.github/workflows/build.yml`. Download it from the Actions tab under Artifacts.
